@@ -85,8 +85,8 @@
 <script>
 const KEY='sonora_v1';let db=JSON.parse(localStorage.getItem(KEY)||'null')||{songs:[],lists:[]};let page='home',editingId=null,openList=null;const colors=['#654c9c,#c28dbd','#285d6b,#8fb9a5','#95583e,#e2b87e','#3e4b79,#a6a0d4','#704b68,#d59db8'];
 // SONORA Supabase connection. Fill these two values before publishing.
-const SUPABASE_URL='PASTE_YOUR_SUPABASE_API_URL_HERE';
-const SUPABASE_PUBLISHABLE_KEY='PASTE_YOUR_SB_PUBLISHABLE_KEY_HERE';
+const SUPABASE_URL='https://mvwbfglvevuscfpnmdob.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_kNUBk2L6Izf8KgFl7MDIrA_CJz4-0xD';
 let sb=null,currentUser=null,authMode='signup',cloudReady=false;
 function save(){localStorage.setItem(currentUser?KEY+'_'+currentUser.id:KEY,JSON.stringify(db));if(sb&&currentUser){sb.from('sonora_libraries').upsert({user_id:currentUser.id,library:db,updated_at:new Date().toISOString()},{onConflict:'user_id'}).then(({error})=>{if(error)toast('Cloud save failed: '+error.message)});}}
 function configureSupabase(){const url=SUPABASE_URL.trim(),key=SUPABASE_PUBLISHABLE_KEY.trim();const configured=/^https:\/\/.+\.supabase\.co$/.test(url)&&!!key&&!key.startsWith('PASTE_')&&!!window.supabase?.createClient;const notice=document.getElementById('authConfigNotice');if(notice)notice.style.display=configured?'none':'';if(configured){sb=window.supabase.createClient(url,key);document.getElementById('authStatus').textContent='SONORA is connected. Create an account or log in to access your private cloud library.';sb.auth.getSession().then(({data})=>{if(data.session)activateSession(data.session)});}else{sb=null;document.getElementById('authStatus').textContent='SONORA account services are being configured.';}}
